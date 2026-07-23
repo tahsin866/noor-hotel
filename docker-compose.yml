@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    container_name: noor-hotel-api
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - JWT_SECRET=noor-hotel-production-secret-change-me
+      - JWT_EXPIRES_IN=7d
+      - DATABASE_PATH=/app/data/noor-hotel.db
+      - RATE_LIMIT_WINDOW_MS=900000
+      - RATE_LIMIT_MAX=100
+    volumes:
+      - hotel-data:/app/data
+      - hotel-logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  hotel-data:
+  hotel-logs:

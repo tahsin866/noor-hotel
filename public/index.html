@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor Hotel PRG - ERP System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { brand: { dark: '#0f172a', mid: '#1e293b', accent: '#3b82f6', light: '#60a5fa' } } } },
+    };
+  </script>
+  <style>
+    @keyframes fadeUp { from { opacity:0; transform:translateY(32px) } to { opacity:1; transform:translateY(0) } }
+    @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+    @keyframes pulse-slow { 0%,100%{opacity:.15} 50%{opacity:.3} }
+    .anim-up { animation: fadeUp .7s ease-out both }
+    .anim-up-d1 { animation: fadeUp .7s ease-out .15s both }
+    .anim-up-d2 { animation: fadeUp .7s ease-out .3s both }
+    .anim-up-d3 { animation: fadeUp .7s ease-out .45s both }
+    .anim-fade { animation: fadeIn 1s ease-out .6s both }
+    .bg-blob { animation: pulse-slow 6s ease-in-out infinite }
+  </style>
+</head>
+<body class="h-full bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 text-white overflow-x-hidden">
+
+  <!-- Background blobs -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl bg-blob"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl bg-blob" style="animation-delay:2s"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="relative z-10 flex items-center justify-between px-6 md:px-12 py-5 anim-up">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-blue-500/20 border border-blue-400/30 rounded-xl flex items-center justify-center">
+        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+      </div>
+      <span class="text-lg font-bold tracking-tight">Noor Hotel PRG</span>
+    </div>
+    <a href="/admin/login.html"
+       class="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-sm font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg">
+      Sign In
+    </a>
+  </nav>
+
+  <!-- Hero -->
+  <main class="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-16 md:pt-24 pb-20">
+    <div class="anim-up mb-6">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/10 border border-blue-400/20 rounded-full text-blue-300 text-xs font-medium tracking-wide">
+        <span class="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
+        Enterprise Resource Planning
+      </span>
+    </div>
+
+    <h1 class="anim-up-d1 text-4xl md:text-6xl font-extrabold leading-tight max-w-3xl">
+      Manage Your Hotel
+      <span class="block mt-2 bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+        Operations Effortlessly
+      </span>
+    </h1>
+
+    <p class="anim-up-d2 mt-6 text-slate-400 text-base md:text-lg max-w-xl leading-relaxed">
+      From purchase orders and delivery tracking to invoicing and payments &mdash;
+      one unified system to run your hotel procurement end-to-end.
+    </p>
+
+    <div class="anim-up-d3 mt-10 flex flex-col sm:flex-row gap-4">
+      <a href="/admin/login.html"
+         class="px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-xl shadow-lg">
+        Go to Dashboard
+        <svg class="inline w-4 h-4 ml-2 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="anim-fade grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-20 max-w-5xl w-full text-left">
+
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all group">
+        <div class="w-10 h-10 bg-blue-500/15 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1">Purchase Orders</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">Create and track POs with per-item delivery status and partial fulfillment.</p>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all group">
+        <div class="w-10 h-10 bg-emerald-500/15 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1">Delivery Challans</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">Generate delivery notes directly from POs with address and quantity tracking.</p>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all group">
+        <div class="w-10 h-10 bg-amber-500/15 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1">Invoicing & Payments</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">Generate VAT invoices and record payments with full audit trail.</p>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all group">
+        <div class="w-10 h-10 bg-purple-500/15 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3 class="font-semibold text-sm mb-1">Party Management</h3>
+        <p class="text-slate-500 text-xs leading-relaxed">Track suppliers and customers with long-term agreement management.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 text-center pb-8 text-slate-600 text-xs">
+    Noor Hotel PRG &mdash; ERP v2.0
+  </footer>
+
+</body>
+</html>
